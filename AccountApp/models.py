@@ -19,7 +19,9 @@ def validate_past_date(value):
 
 
 class User(AbstractUser):
-    pass
+    class Meta:
+        verbose_name = "utilisateur"
+        verbose_name_plural = "utilisateurs"
 
 
 class Specialty(models.Model):
@@ -44,6 +46,10 @@ class Doctor(User):
         related_name="doctors",
     )
 
+    class Meta:
+        verbose_name = "médecin"
+        verbose_name_plural = "médecins"
+
 
 class Patient(User):
     national_id = models.CharField(
@@ -56,3 +62,7 @@ class Patient(User):
         validators=[validate_eight_digits],
     )
     birth_date = models.DateField(validators=[validate_past_date])
+
+    class Meta:
+        verbose_name = "patient"
+        verbose_name_plural = "patients"

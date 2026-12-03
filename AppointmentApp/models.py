@@ -37,6 +37,8 @@ class Appointment(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        verbose_name = "rendez-vous"
+        verbose_name_plural = "rendez-vous"
         ordering = ["appointment_date"]
         constraints = [
             models.UniqueConstraint(
